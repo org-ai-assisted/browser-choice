@@ -67,7 +67,7 @@ class BrowserCard(QWidget):
         self.ui.appVendorIconLabel.setPixmap(vendor_icon)
         inst_method_text: str = "<ul>"
         for installation_method in installation_method_list:
-            inst_method_text += f"<li>{installation_method}</li>"
+            inst_method_text += f"<li>{html.escape(installation_method)}</li>"
         inst_method_text += "</ul>"
         self.ui.availableInstallListLabel.setText(inst_method_text)
         if installed_method_list is None:
@@ -76,7 +76,7 @@ class BrowserCard(QWidget):
         else:
             installed_method_text = "<ul>"
             installed_method_text += "".join(
-                [f"<li>{x}</li>" for x in installed_method_list]
+                [f"<li>{html.escape(x)}</li>" for x in installed_method_list]
             )
             installed_method_text += "</ul>"
             self.ui.installedLabel.setText(installed_method_text)
