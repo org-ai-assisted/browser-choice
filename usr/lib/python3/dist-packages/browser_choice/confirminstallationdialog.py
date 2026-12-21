@@ -9,8 +9,10 @@ continue with installation.
 """
 
 import functools
+import html
 
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import (
     QDialog,
     QWidget,
 )
@@ -42,12 +44,17 @@ class ConfirmInstallationDialog(QDialog):
         self.ui = Ui_ConfirmInstallationDialog()
         self.ui.setupUi(self)
 
+        ## Qt 6.14 defaults QLabel to PlainText; these labels carry HTML.
+        self.ui.actionInfoLabel.setTextFormat(Qt.TextFormat.RichText)
+        self.ui.commandLabel.setTextFormat(Qt.TextFormat.RichText)
+
         if not is_apt_third_party_repo or change_str != "installed":
             self.ui.thirdPartyWarningLabel.setVisible(False)
 
         action_info_text = (
-            f"<p>The application '{app_name}' from source '{repository_name}' "
-            f"will be {change_str}. The following command will be executed:</p>"
+            f"<p>The application '{html.escape(app_name)}' from source "
+            f"'{html.escape(repository_name)}' will be {html.escape(change_str)}. "
+            "The following command will be executed:</p>"
         )
         if install_warn_str is not None and change_str == "installed":
             action_info_text = (
@@ -56,10 +63,10 @@ class ConfirmInstallationDialog(QDialog):
             )
 
         self.ui.actionInfoLabel.setText(action_info_text)
-        self.ui.commandLabel.setText(f"<code>{command_str}</code>")
+        self.ui.commandLabel.setText(f"<code>{html.escape(command_str)}</code>")
         self.ui.backButton.clicked.connect(
-            functools.partial(self.done, QDialog.Rejected)
+            functools.partial(self.done, QDialog.DialogCode.Rejected)
         )
         self.ui.continueButton.clicked.connect(
-            functools.partial(self.done, QDialog.Accepted)
+            functools.partial(self.done, QDialog.DialogCode.Accepted)
         )

@@ -13,8 +13,8 @@ to the user.
 import functools
 from enum import Enum
 
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtWidgets import (
     QWidget,
     QVBoxLayout,
     QRadioButton,

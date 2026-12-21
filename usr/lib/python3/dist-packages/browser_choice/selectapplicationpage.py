@@ -12,8 +12,8 @@ selectapplicationpage.py - Displays a list of applications to the user.
 import copy
 import functools
 
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import pyqtSignal, Qt
+from PyQt6.QtWidgets import (
     QWidget,
     QVBoxLayout,
 )
@@ -49,6 +49,10 @@ class SelectApplicationPage(QWidget):
         super().__init__(parent)
         self.ui = Ui_SelectApplicationPage()
         self.ui.setupUi(self)
+
+        ## Qt 6.14 defaults QLabel to PlainText; the restrict notice is fed
+        ## HTML warn labels from GlobalData.
+        self.ui.restrictNoticeLabel.setTextFormat(Qt.TextFormat.RichText)
 
         self.ui.continueButton.setEnabled(False)
         self.ui.cancelButton.clicked.connect(self.cancelClicked)

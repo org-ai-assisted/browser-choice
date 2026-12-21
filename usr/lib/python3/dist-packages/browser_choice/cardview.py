@@ -7,9 +7,9 @@
 cardview.py - Widget that displays a horizontal-scrolling list of cards.
 """
 
-from PyQt5.QtCore import pyqtSignal, Qt
+from PyQt6.QtCore import pyqtSignal, Qt
 
-from PyQt5.QtWidgets import (
+from PyQt6.QtWidgets import (
     QWidget,
     QHBoxLayout,
     QScrollArea,
@@ -35,14 +35,18 @@ class CardView(QScrollArea):
         if card_type not in ("BrowserCard", "PackageCard"):
             raise ValueError("card_type must be 'BrowserCard' or 'PackageCard'")
 
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
         self.card_type: str = card_type
         self.root_widget: QWidget = QWidget(self)
         self.min_width: int = 0
         self.min_height: int = 0
         self.card_list: list[BrowserCard] = []
         self.scroll_layout: QHBoxLayout = QHBoxLayout(self.root_widget)
-        self.scroll_layout.setSizeConstraint(QLayout.SetMinAndMaxSize)
+        self.scroll_layout.setSizeConstraint(
+            QLayout.SizeConstraint.SetMinAndMaxSize
+        )
         self.setWidget(self.root_widget)
         self.radio_button_group: QButtonGroup = QButtonGroup(self)
 
