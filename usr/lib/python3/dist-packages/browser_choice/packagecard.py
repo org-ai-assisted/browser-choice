@@ -9,7 +9,7 @@
 packagecard.py - Card widget that displays an application package.
 """
 
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import QWidget
 
@@ -58,6 +58,7 @@ class PackageCard(QWidget):
         self.is_installed: bool = is_installed
         self.mod_requires_privileges: bool = mod_requires_privileges
 
+        self.ui.packageInfoLabel.setTextFormat(Qt.TextFormat.PlainText)
         if capability_info == "":
             if is_installed:
                 self.ui.packageInfoLabel.setText(

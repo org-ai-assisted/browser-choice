@@ -13,7 +13,7 @@ to the user.
 import functools
 from enum import Enum
 
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QWidget,
     QVBoxLayout,
@@ -72,6 +72,7 @@ class ChooseInstallationPage(QWidget):
         self.in_sysmaint_session: bool = in_sysmaint_session
         self.user_sysmaint_split_installed: bool = user_sysmaint_split_installed
 
+        self.ui.appNameChoiceLabel.setTextFormat(Qt.TextFormat.PlainText)
         self.ui.appNameChoiceLabel.setText(
             f"Choose the package for '{app_name}' to install or remove."
         )
