@@ -67,6 +67,7 @@ from browser_choice.confirminstallationdialog import ConfirmInstallationDialog
 from browser_choice.applyingchangespage import ApplyingChangesPage
 from browser_choice.changescompletepage import ChangesCompletePage
 from guimessages.check_display import exit_if_no_gui
+from stdisplay.stdisplay import stdisplay
 
 
 ## This has to be a global so that it can be passed between threads. Trying to
@@ -152,7 +153,7 @@ def write_to_log(line: str) -> None:
     """
 
     if GlobalData.log_file is not None:
-        print(line, file=GlobalData.log_file)
+        print(stdisplay(line, sgr=-1), file=GlobalData.log_file)
 
 
 # pylint: disable=too-few-public-methods
