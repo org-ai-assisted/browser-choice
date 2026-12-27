@@ -1,4 +1,4 @@
-#!/usr/bin/python3 -su
+#!/usr/bin/python3 -Bsu
 
 # Copyright (C) 2025 - 2025 ENCRYPTED SUPPORT LLC <adrelanos@whonix.org>
 # See the file COPYING for copying conditions.
@@ -13,8 +13,8 @@ to the user.
 import functools
 from enum import Enum
 
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtWidgets import (
     QWidget,
     QVBoxLayout,
     QRadioButton,
@@ -72,6 +72,7 @@ class ChooseInstallationPage(QWidget):
         self.in_sysmaint_session: bool = in_sysmaint_session
         self.user_sysmaint_split_installed: bool = user_sysmaint_split_installed
 
+        self.ui.appNameChoiceLabel.setTextFormat(Qt.TextFormat.PlainText)
         self.ui.appNameChoiceLabel.setText(
             f"Choose the package for '{app_name}' to install or remove."
         )

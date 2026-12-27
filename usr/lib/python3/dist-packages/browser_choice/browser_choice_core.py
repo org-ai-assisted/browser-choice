@@ -15,12 +15,12 @@ import re
 from pathlib import Path
 from typing import Any
 
-from PyQt5.QtCore import (
+from PyQt6.QtCore import (
     QObject,
     QProcess,
 )
 
-from PyQt5.QtGui import (
+from PyQt6.QtGui import (
     QImage,
     QPixmap,
 )
@@ -165,7 +165,9 @@ class ChoicePluginRepo(QObject):
 
         output_process: QProcess = QProcess(self)
         output_process.setProgram("/usr/bin/bash")
-        output_process.setProcessChannelMode(QProcess.MergedChannels)
+        output_process.setProcessChannelMode(
+            QProcess.ProcessChannelMode.MergedChannels
+        )
         output_process.setArguments(
             [
                 "-c",

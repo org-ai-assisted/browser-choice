@@ -34,6 +34,9 @@
        <property name="text">
         <string>&lt;span style=&quot; font-size:20pt; font-weight:600;&quot;&gt;Step 3/4: Applying Software Changes&lt;/span&gt;</string>
        </property>
+       <property name="textFormat">
+        <enum>Qt::RichText</enum>
+       </property>
        <property name="textInteractionFlags">
         <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
        </property>

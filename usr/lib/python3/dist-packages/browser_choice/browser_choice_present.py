@@ -18,6 +18,7 @@ import subprocess
 import functools
 import signal
 import datetime
+import html
 from typing import (
     Tuple,
     NoReturn,
@@ -25,7 +26,7 @@ from typing import (
 )
 from types import FrameType
 
-from PyQt5.QtCore import (
+from PyQt6.QtCore import (
     pyqtSignal,
     QObject,
     QProcess,
@@ -35,7 +36,7 @@ from PyQt5.QtCore import (
     QTimer,
 )
 
-from PyQt5.QtWidgets import (
+from PyQt6.QtWidgets import (
     QApplication,
     QDialog,
     QHBoxLayout,
@@ -66,6 +67,7 @@ from browser_choice.confirminstallationdialog import ConfirmInstallationDialog
 from browser_choice.applyingchangespage import ApplyingChangesPage
 from browser_choice.changescompletepage import ChangesCompletePage
 from guimessages.check_display import exit_if_no_gui
+from stdisplay.stdisplay import stdisplay
 
 
 ## This has to be a global so that it can be passed between threads. Trying to
@@ -151,7 +153,7 @@ def write_to_log(line: str) -> None:
     """
 
     if GlobalData.log_file is not None:
-        print(line, file=GlobalData.log_file)
+        print(stdisplay(line, sgr=-1), file=GlobalData.log_file)
 
 
 # pylint: disable=too-few-public-methods
@@ -168,8 +170,11 @@ class ErrorDialog(QDialog):
         self.root_layout: QVBoxLayout = QVBoxLayout(self)
         self.error_label: QLabel = QLabel(self)
         self.error_label.setWordWrap(True)
+        ## Qt 6.14 defaults QLabel to PlainText; error_text is HTML.
+        self.error_label.setTextFormat(Qt.TextFormat.RichText)
         self.error_label.setTextInteractionFlags(
-            Qt.LinksAccessibleByMouse | Qt.TextSelectableByMouse
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+            | Qt.TextInteractionFlag.TextSelectableByMouse
         )
         self.error_label.setText(error_text)
         self.root_layout.addWidget(self.error_label)
@@ -189,8 +194,11 @@ class InitWarnDialog(QDialog):
         self.root_layout: QVBoxLayout = QVBoxLayout(self)
         self.warn_label: QLabel = QLabel(self)
         self.warn_label.setWordWrap(True)
+        ## Qt 6.14 defaults QLabel to PlainText; warn labels are HTML.
+        self.warn_label.setTextFormat(Qt.TextFormat.RichText)
         self.warn_label.setTextInteractionFlags(
-            Qt.LinksAccessibleByMouse | Qt.TextSelectableByMouse
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+            | Qt.TextInteractionFlag.TextSelectableByMouse
         )
 
         if restrict_type == "appvm":
@@ -246,7 +254,7 @@ class BrowserChoiceWindow(QDialog):
     ):
         super().__init__(parent)
 
-        self.setWindowFlags(Qt.Window)
+        self.setWindowFlags(Qt.WindowType.Window)
 
         self.in_sysmaint_session: bool = (
             subprocess.run(
@@ -587,7 +595,7 @@ class BrowserChoiceWindow(QDialog):
         )
         confirm_installation_dialog.exec()
 
-        if confirm_installation_dialog.result() == QDialog.Accepted:
+        if confirm_installation_dialog.result() == QDialog.DialogCode.Accepted:
             self.apply_software_changes()
 
     def apply_software_changes(self) -> None:
@@ -860,7 +868,7 @@ class AppInitManager(QObject):
         del self.splash_window
         error_dialog = ErrorDialog(
             "<p>Error: Could not parse a plugin! Details:</p>"
-            + f"<p><pre>{error_str}</pre></p>"
+            + f"<p><pre>{html.escape(error_str)}</pre></p>"
         )
         error_dialog.exec()
         sys.exit(1)
@@ -911,7 +919,7 @@ def main() -> NoReturn:
 
     # pylint: disable=unused-variable
     app_init_manager = AppInitManager()
-    app.exec_()
+    app.exec()
     sys.exit(0)
 
 
